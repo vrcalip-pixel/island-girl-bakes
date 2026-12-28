@@ -172,6 +172,7 @@ section.block { padding: clamp(56px, 9vw, 110px) 0; }
   box-shadow: 0 20px 40px -30px rgba(61, 24, 54, 0.35); transition: transform 0.25s, box-shadow 0.25s;
 }
 .card:hover { transform: translateY(-6px); box-shadow: 0 30px 50px -28px rgba(61, 24, 54, 0.45); }
+.card[hidden] { display: none; }
 .card h3 { font-size: 1.45rem; }
 .card p { color: var(--plum-soft); font-size: 0.96rem; flex: 1; }
 .card .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
