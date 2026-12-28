@@ -60,7 +60,8 @@ html, body { overflow-x: clip; }
   position: relative; z-index: 1; display: block; text-decoration: none; font-weight: 600; font-size: 0.95rem;
   padding: 9px 16px; border-radius: 999px; transition: color 0.3s;
 }
-.nav-links a.on { color: #fff; }
+.nav-links a:hover { color: var(--pink-deep); }
+.nav-links a.on, .nav-links a.on:hover { color: #fff; }
 /* One pill for the whole menu: site.js slides it to the current page (or the link under the pointer). */
 .nav-pill {
   position: absolute; top: 0; left: 0; height: 100%; width: 0; border-radius: 999px; background: var(--plum);
@@ -309,4 +310,42 @@ footer a:hover { color: #fff; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .nav-pill, .nav-links { transition: none; }
   .scroll-hint i { animation: none; }
+}
+
+/* ---------- Instagram link: logo, plus the handle where there is room ---------- */
+.ig { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; vertical-align: middle; }
+.ig svg { flex: none; transition: transform 0.2s; }
+.ig:hover svg { transform: scale(1.12); }
+.ig:hover span { text-decoration: underline; }
+.btn svg { flex: none; }
+
+/* ---------- Order form picture choices ---------- */
+.hint { display: block; margin-top: 8px; color: var(--plum-soft); font-size: 0.86rem; }
+.tiles { display: grid; gap: 12px; margin-top: 8px; }
+.tiles.sizes { grid-template-columns: repeat(3, 1fr); }
+.tiles.flavors { grid-template-columns: repeat(4, 1fr); gap: 14px 12px; }
+.tile { position: relative; display: grid; align-content: start; gap: 6px; justify-items: center; text-align: center; cursor: pointer; font-weight: 600; }
+.tile input { position: absolute; opacity: 0; width: 0; height: 0; }
+.tile .pic { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 24%; background: var(--bg, var(--cream)); box-shadow: inset 0 0 0 1.5px var(--line); overflow: hidden; transition: box-shadow 0.15s, transform 0.15s; }
+.tile .pic img { width: 100%; height: 100%; object-fit: contain; padding: 12%; }
+.tile:hover .pic { transform: translateY(-2px); }
+.tile input:checked + .pic { box-shadow: inset 0 0 0 3px var(--pink), 0 10px 20px -12px rgba(232, 69, 124, 0.8); }
+.tile input:checked + .pic::after { content: "\2713"; position: absolute; top: 7%; right: 7%; width: 24px; height: 24px; border-radius: 50%; background: var(--pink); color: #fff; font: 700 14px/24px var(--font-body); }
+.tile input:focus-visible + .pic { outline: 3px solid rgba(232, 69, 124, 0.45); outline-offset: 3px; }
+.tile b { font-size: 0.86rem; line-height: 1.2; }
+.tile em { font-style: normal; font-weight: 700; color: var(--pink-deep); font-size: 0.95rem; }
+.tiles.sizes .pic { border-radius: 18px; aspect-ratio: 4 / 3; background: #fff; }
+.tiles.sizes .pic img { padding: 0; object-fit: cover; mix-blend-mode: multiply; }
+.tiles.sizes b { font-size: 0.95rem; }
+.custom-bar { display: block; margin-top: 14px; cursor: pointer; }
+.custom-bar input { position: absolute; opacity: 0; width: 0; }
+.custom-bar span { display: block; padding: 14px 18px; border-radius: 16px; background: var(--cream); box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 400; color: var(--plum-soft); transition: box-shadow 0.15s, background 0.15s; }
+.custom-bar span b { color: var(--plum); margin-right: 8px; font-size: 0.95rem; }
+.custom-bar input:checked + span { box-shadow: inset 0 0 0 3px var(--pink); background: #fff; }
+.custom-bar input:focus-visible + span { outline: 3px solid rgba(232, 69, 124, 0.45); outline-offset: 3px; }
+@media (max-width: 860px) {
+  .tiles.flavors { grid-template-columns: repeat(4, 1fr); gap: 12px 8px; }
+  .tile b { font-size: 0.74rem; }
+  .tiles.sizes b { font-size: 0.8rem; }
+  .tile em { font-size: 0.8rem; }
 }

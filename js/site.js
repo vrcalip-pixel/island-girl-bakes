@@ -7,7 +7,7 @@
     const open = links.classList.toggle("open"); toggle.setAttribute("aria-expanded", open);
   });
   /* Desktop: a single pill rests on the current page's link (Order on the home page, as the
-     call to action). It starts where it was on the previous page and slides over, and follows the pointer. */
+     call to action). It starts where it was on the previous page and slides over. */
   if (links) {
     const items = [...links.querySelectorAll('a')];
     const pill = document.createElement('li');
@@ -31,8 +31,8 @@
     place(from === null ? home() : +from);
     const settle = () => { pill.classList.remove('snap'); place(home()); try { sessionStorage.setItem('navPill', home()); } catch (e) {} };
     requestAnimationFrame(() => requestAnimationFrame(settle));
-    items.forEach((a, i) => { a.addEventListener('mouseenter', () => place(i)); a.addEventListener('focus', () => place(i)); a.addEventListener('blur', () => place(home())); });
-    links.addEventListener('mouseleave', () => place(home()));
+    // The pill moves only when a link is chosen, never on hover.
+    items.forEach((a, i) => a.addEventListener('click', () => place(i)));
     addEventListener('hashchange', settle);
     addEventListener('resize', () => place(home()));
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place(home()));
@@ -73,6 +73,8 @@
     });
   });
 
+  const wantSize = new URLSearchParams(location.search).get('size');
+  if (wantSize === 'minis') { const r = document.querySelector('input[name="size"][value="Dozen minis"]'); if (r) r.checked = true; }
   // Prefill order form from ?flavor=
   const want = new URLSearchParams(location.search).get("flavor");
   if (want) { const box = document.querySelector(`input[name="flavors"][value="${CSS.escape(want)}"]`); if (box) box.checked = true; }

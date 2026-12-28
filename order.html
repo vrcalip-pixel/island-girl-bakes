@@ -33,7 +33,7 @@
     <section class="block" style="padding-top:30px">
       <div class="wrap order-grid">
         <div class="form-card">
-          <!-- MOCKUP: add data-endpoint="https://formspree.io/f/XXXX" (or similar) to send for real -->
+          <!-- MOCKUP: nothing is sent yet. This form will be connected to a Google Form / Sheet later. -->
           <form data-form="order">
             <h2>Order request</h2>
             <p>This is a request, not a charge. Nothing is final until we confirm.</p>
@@ -41,30 +41,39 @@
               <div class="field"><label for="o-name">Name</label><input id="o-name" name="name" autocomplete="name" required></div>
               <div class="field"><label for="o-email">Email</label><input id="o-email" name="email" type="email" autocomplete="email" required></div>
               <div class="field"><label for="o-phone">Phone <span style="font-weight:400">(optional)</span></label><input id="o-phone" name="phone" type="tel" autocomplete="tel"></div>
-              <div class="field"><label for="o-date">Pickup date</label><input id="o-date" name="date" type="date" required></div>
+              <div class="field"><label for="o-date">Date needed by</label><input id="o-date" name="date" type="date" required></div>
+
+              <fieldset class="field full">
+                <legend>Pickup or delivery?</legend>
+                <div class="chips">
+                  <label><input type="radio" name="fulfillment" value="Pickup" checked><span>Pickup</span></label>
+                  <label><input type="radio" name="fulfillment" value="Delivery"><span>Delivery</span></label>
+                </div>
+                <small class="hint">Delivery may carry an extra charge depending on your location. We’ll confirm it when we reply.</small>
+              </fieldset>
 
               <fieldset class="field full">
                 <legend>What would you like?</legend>
-                <div class="chips">
-                  <label><input type="radio" name="size" value="Whole cheesecake" checked><span>Whole cheesecake</span></label>
-                  <label><input type="radio" name="size" value="Dozen minis"><span>Dozen minis · $36</span></label>
-                  <label><input type="radio" name="size" value="Half dozen minis"><span>Half dozen minis · $18</span></label>
+                <div class="tiles sizes">
+                  <label class="tile"><input type="radio" name="size" value="Whole cheesecake" checked><span class="pic"><img src="assets/cakes/guava/f000.webp" alt="" loading="lazy"></span><b>Whole cheesecake</b><em>Price TBD</em></label>
+                  <label class="tile"><input type="radio" name="size" value="Dozen minis"><span class="pic"><img src="assets/cakes/minis12/f000.webp" alt="" loading="lazy"></span><b>Dozen minis</b><em>12 for $36</em></label>
+                  <label class="tile"><input type="radio" name="size" value="Half dozen minis"><span class="pic"><img src="assets/cakes/minis6/f000.webp" alt="" loading="lazy"></span><b>Half dozen minis</b><em>6 for $18</em></label>
                 </div>
               </fieldset>
 
               <fieldset class="field full">
                 <legend>Flavor(s) <span style="font-weight:400">— up to 3 for a dozen minis</span></legend>
-                <div class="chips">
-                  <label><input type="checkbox" name="flavors" value="Guava Goddess"><span>Guava Goddess</span></label>
-                  <label><input type="checkbox" name="flavors" value="Banana Cream"><span>Banana Cream</span></label>
-                  <label><input type="checkbox" name="flavors" value="Mint Chocolate Cookie"><span>Mint Chocolate Cookie</span></label>
-                  <label><input type="checkbox" name="flavors" value="Campfire S'more"><span>Campfire S’more</span></label>
-                  <label><input type="checkbox" name="flavors" value="Apple Pie"><span>Apple Pie</span></label>
-                  <label><input type="checkbox" name="flavors" value="Eggnog"><span>Eggnog</span></label>
-                  <label><input type="checkbox" name="flavors" value="Peppermint Mocha"><span>Peppermint Mocha</span></label>
-                  <label><input type="checkbox" name="flavors" value="Cranberry Orange"><span>Cranberry Orange</span></label>
-                  <label><input type="checkbox" name="flavors" value="Custom"><span>Something custom</span></label>
+                <div class="tiles flavors">
+                  <label class="tile" style="--bg:#ffe3ea"><input type="checkbox" name="flavors" value="Guava Goddess"><span class="pic"><img src="assets/hero/guava.webp" alt="" loading="lazy"></span><b>Guava Goddess</b></label>
+                  <label class="tile" style="--bg:#fff3c4"><input type="checkbox" name="flavors" value="Banana Cream"><span class="pic"><img src="assets/hero/banana.webp" alt="" loading="lazy"></span><b>Banana Cream</b></label>
+                  <label class="tile" style="--bg:#dff5e9"><input type="checkbox" name="flavors" value="Mint Chocolate Cookie"><span class="pic"><img src="assets/hero/mint.webp" alt="" loading="lazy"></span><b>Mint Chocolate Cookie</b></label>
+                  <label class="tile" style="--bg:#f6e6d8"><input type="checkbox" name="flavors" value="Campfire S'more"><span class="pic"><img src="assets/hero/smore.webp" alt="" loading="lazy"></span><b>Campfire S’more</b></label>
+                  <label class="tile" style="--bg:#fbe1cc"><input type="checkbox" name="flavors" value="Apple Pie"><span class="pic"><img src="assets/hero/apple.webp" alt="" loading="lazy"></span><b>Apple Pie</b></label>
+                  <label class="tile" style="--bg:#fbf0d4"><input type="checkbox" name="flavors" value="Eggnog"><span class="pic"><img src="assets/hero/eggnog.webp" alt="" loading="lazy"></span><b>Eggnog</b></label>
+                  <label class="tile" style="--bg:#fde0e0"><input type="checkbox" name="flavors" value="Peppermint Mocha"><span class="pic"><img src="assets/hero/peppermint.webp" alt="" loading="lazy"></span><b>Peppermint Mocha</b></label>
+                  <label class="tile" style="--bg:#ffe2cf"><input type="checkbox" name="flavors" value="Cranberry Orange"><span class="pic"><img src="assets/hero/cranberry.webp" alt="" loading="lazy"></span><b>Cranberry Orange</b></label>
                 </div>
+                <label class="custom-bar"><input type="checkbox" name="flavors" value="Custom"><span><b>Something custom</b> Tell us your idea in the box below</span></label>
               </fieldset>
 
               <div class="field"><label for="o-qty">Quantity</label><input id="o-qty" name="quantity" type="number" min="1" max="20" value="1" required></div>
@@ -93,8 +102,8 @@
             <h2 style="font-size:1.4rem;margin-bottom:16px">Good to know</h2>
             <ul class="info-list">
               <li><b>Lead time</b>3+ days for most orders, more for custom designs.</li>
-              <li><b>Pickup</b>Local pickup in the Pacific Northwest. [City to confirm]</li>
-              <li><b>Instagram</b><a href="https://www.instagram.com/islandgirlbakes2026/" target="_blank" rel="noopener">@islandgirlbakes2026</a></li>
+              <li><b>Pickup &amp; delivery</b>Local pickup in the Pacific Northwest, or delivery for a possible extra charge. [City and delivery area to confirm]</li>
+              <li><b>Instagram</b><a class="ig" href="https://www.instagram.com/islandgirlbakes2026/" target="_blank" rel="noopener" aria-label="Island Girl Bakes on Instagram, @islandgirlbakes2026"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span>@islandgirlbakes2026</span></a></li>
               <li><b>Email</b>[email to add]</li>
             </ul>
           </div>
@@ -117,7 +126,7 @@
               <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
               <div class="field full"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
             </div>
-            <div class="form-foot"><button class="btn" type="submit">Send message</button><small>Or DM <a href="https://www.instagram.com/islandgirlbakes2026/" target="_blank" rel="noopener">@islandgirlbakes2026</a> on Instagram.</small></div>
+            <div class="form-foot"><button class="btn" type="submit">Send message</button><small>Or DM us on Instagram: <a class="ig" href="https://www.instagram.com/islandgirlbakes2026/" target="_blank" rel="noopener" aria-label="Island Girl Bakes on Instagram, @islandgirlbakes2026"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span>@islandgirlbakes2026</span></a></small></div>
           </form>
           <div class="success" role="status">
             <div style="font-size:3rem">💌</div>
@@ -135,7 +144,7 @@
       <div class="foot">
         <div><a class="brand" href="index.html">island girl <span>bakes</span></a><p style="margin-top:10px;max-width:34ch">Sweet treats with a tropical twist, baked to order in the Pacific Northwest. Est. 2026.</p></div>
         <div><h4>Explore</h4><ul><li><a href="menu.html">Menu</a></li><li><a href="about.html">About Monique</a></li><li><a href="order.html">Order request</a></li></ul></div>
-        <div><h4>Say hi</h4><ul><li><a href="https://www.instagram.com/islandgirlbakes2026/" target="_blank" rel="noopener">Instagram @islandgirlbakes2026</a></li><li><a href="order.html#contact">Contact form</a></li></ul></div>
+        <div><h4>Say hi</h4><ul><li><a class="ig" href="https://www.instagram.com/islandgirlbakes2026/" target="_blank" rel="noopener" aria-label="Island Girl Bakes on Instagram, @islandgirlbakes2026"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span>@islandgirlbakes2026</span></a></li><li><a href="order.html#contact">Contact form</a></li></ul></div>
       </div>
       <div class="legal"><span>© <span data-year></span> Island Girl Bakes</span><span>Made in a home kitchen with aloha</span></div>
     </div>
