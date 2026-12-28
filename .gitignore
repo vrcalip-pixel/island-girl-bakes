@@ -1,0 +1,4 @@
+# Full-size source renders (kept in the Higgsfield account) and local tooling
+assets/src/
+.claude/
+node_modules/

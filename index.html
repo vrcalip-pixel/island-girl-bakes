@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Island Girl Bakes — Cheesecakes with a tropical twist</title>
+  <meta name="description" content="Small-batch cheesecakes made to order in the Pacific Northwest. Island roots, PNW boots.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Kaushan+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html">island girl <span>bakes</span></a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="order.html#contact">Contact</a></li>
+      <li><a class="btn small" href="order.html">Order</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <!-- Scroll stage: the cake stays pinned, rotates, and morphs flavor as you scroll -->
+    <div class="stage-track" id="flavors">
+      <div class="stage">
+        <svg class="leaf one" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><path d="M100 195C40 150 10 95 30 20c20 30 40 40 70 45 30-5 50-15 70-45 20 75-10 130-70 175zm0-20V70" stroke="var(--tint)" stroke-width="3"/></svg>
+        <svg class="leaf two" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><path d="M100 195C40 150 10 95 30 20c20 30 40 40 70 45 30-5 50-15 70-45 20 75-10 130-70 175zm0-20V70" stroke="var(--tint)" stroke-width="3"/></svg>
+
+        <div class="panels">
+          <div class="panel">
+            <span class="eyebrow">Island roots · PNW boots</span>
+            <h1>Cheesecake with a <span class="script">tropical twist</span></h1>
+            <p class="lead">Small-batch cheesecakes, baked to order by Monique and made for birthdays, graduations, anniversaries, or a plain old Tuesday.</p>
+            <div class="cta-row">
+              <a class="btn" href="order.html">Request an order</a>
+              <a class="btn ghost" href="menu.html">See the menu</a>
+            </div>
+          </div>
+          <div class="panel">
+            <span class="num">01 / 05 · Signature</span>
+            <h2>Guava <span class="script">Goddess</span></h2>
+            <p class="lead">Creamy vanilla cheesecake under a glossy guava glaze. The one that started it all.</p>
+            <div class="tags"><span class="tag">Guava glaze</span><span class="tag">Graham crust</span><span class="tag">Whipped cream</span></div>
+            <div class="cta-row"><a class="btn small" href="order.html?flavor=Guava%20Goddess">Order this flavor</a></div>
+          </div>
+          <div class="panel">
+            <span class="num">02 / 05</span>
+            <h2>Dreamy <span class="script">Banana Cream</span></h2>
+            <p class="lead">Banana cheesecake piled with fresh slices, whipped cream and wafer crumble.</p>
+            <div class="tags"><span class="tag">Fresh banana</span><span class="tag">Wafer crust</span><span class="tag">Whipped cream</span></div>
+            <div class="cta-row"><a class="btn small" href="order.html?flavor=Banana%20Cream">Order this flavor</a></div>
+          </div>
+          <div class="panel">
+            <span class="num">03 / 05</span>
+            <h2>Mint Chocolate <span class="script">Cookie</span></h2>
+            <p class="lead">Cool mint filling on a chocolate cookie crust, finished with ganache and a mint drizzle.</p>
+            <div class="tags"><span class="tag">Mint</span><span class="tag">Cookie crust</span><span class="tag">Ganache</span></div>
+            <div class="cta-row"><a class="btn small" href="order.html?flavor=Mint%20Chocolate%20Cookie">Order this flavor</a></div>
+          </div>
+          <div class="panel">
+            <span class="num">04 / 05 · PNW favorite</span>
+            <h2>Campfire <span class="script">S’more</span></h2>
+            <p class="lead">Chocolate, graham and toasted marshmallow. A night around the fire, no bug spray needed.</p>
+            <div class="tags"><span class="tag">Toasted marshmallow</span><span class="tag">Chocolate</span><span class="tag">Graham</span></div>
+            <div class="cta-row"><a class="btn small" href="order.html?flavor=Campfire%20S%27more">Order this flavor</a></div>
+          </div>
+          <div class="panel">
+            <span class="num">05 / 05 · Cozy season</span>
+            <h2>Apple Pie <span class="script">Cheesecake</span></h2>
+            <p class="lead">Cinnamon apples and a caramel swirl over cheesecake, with a buttery crumble edge.</p>
+            <div class="tags"><span class="tag">Spiced apple</span><span class="tag">Caramel</span><span class="tag">Crumble</span></div>
+            <div class="cta-row"><a class="btn small" href="order.html?flavor=Apple%20Pie">Order this flavor</a><a class="btn small ghost" href="menu.html">Full menu</a></div>
+          </div>
+        </div>
+
+        <div class="cake-wrap" aria-hidden="true"></div>
+
+        <nav class="dots" aria-label="Flavors">
+          <button aria-label="Welcome"><span>Welcome</span></button>
+          <button aria-label="Guava Goddess"><span>Guava Goddess</span></button>
+          <button aria-label="Banana Cream"><span>Banana Cream</span></button>
+          <button aria-label="Mint Chocolate Cookie"><span>Mint Chocolate Cookie</span></button>
+          <button aria-label="Campfire S’more"><span>Campfire S’more</span></button>
+          <button aria-label="Apple Pie"><span>Apple Pie</span></button>
+        </nav>
+        <div class="scroll-hint">Scroll to taste<i></i></div>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">How ordering works</span>
+          <h2>Three steps to cheesecake</h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><b>1</b><h3>Pick your flavor</h3><p>Choose from the menu or ask for something custom. Monique loves a challenge.</p></div>
+          <div class="step reveal"><b>2</b><h3>Send a request</h3><p>Tell us the date, size and occasion. We’ll confirm availability and price.</p></div>
+          <div class="step reveal"><b>3</b><h3>Pick up &amp; enjoy</h3><p>Baked fresh for your day and boxed up, ready for local pickup.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:0">
+      <div class="wrap">
+        <div class="band reveal">
+          <div>
+            <span class="eyebrow" style="color:var(--mango)">Can’t decide?</span>
+            <h2>Get a box of mini cheesecakes</h2>
+            <p>Mix up to three flavors in a dozen. Perfect for parties, offices and indecisive sweet tooths.</p>
+            <div class="cta-row" style="margin-top:22px"><a class="btn" href="order.html?size=minis">Order minis</a></div>
+          </div>
+          <div class="prices">
+            <div class="price"><span>A dozen</span><strong>$36</strong></div>
+            <div class="price"><span>Half dozen</span><strong>$18</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:0">
+      <div class="wrap reveal">
+        <div class="section-head"><span class="eyebrow">Made for your moments</span><h2>Any reason is a good reason</h2></div>
+        <div class="occasions"><span>Birthdays</span><span>Graduations</span><span>Anniversaries</span><span>Holidays</span><span>Custom flavors &amp; designs</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div><a class="brand" href="index.html">island girl <span>bakes</span></a><p style="margin-top:10px;max-width:34ch">Sweet treats with a tropical twist, baked to order in the Pacific Northwest. Est. 2026.</p></div>
+        <div><h4>Explore</h4><ul><li><a href="menu.html">Menu</a></li><li><a href="about.html">About Monique</a></li><li><a href="order.html">Order request</a></li></ul></div>
+        <div><h4>Say hi</h4><ul><li><a href="https://www.instagram.com/islandgirlbakes2026/" target="_blank" rel="noopener">Instagram @islandgirlbakes2026</a></li><li><a href="order.html#contact">Contact form</a></li></ul></div>
+      </div>
+      <div class="legal"><span>© <span data-year></span> Island Girl Bakes</span><span>Made in a home kitchen with aloha</span></div>
+    </div>
+  </footer>
+
+  <script src="assets/cakes/frames.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

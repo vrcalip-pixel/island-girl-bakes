@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu — Island Girl Bakes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Kaushan+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="nav solid">
+    <a class="brand" href="index.html">island girl <span>bakes</span></a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="menu.html" aria-current="page">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="order.html#contact">Contact</a></li>
+      <li><a class="btn small" href="order.html">Order</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">The menu</span>
+        <h1>Pick your <span class="script">paradise</span></h1>
+        <p>Every cheesecake is baked to order. Available as a whole cake or as minis by the dozen ($36) or half dozen ($18).</p>
+      </div>
+    </div>
+
+    <section class="block" style="padding-top:30px">
+      <div class="wrap">
+        <div class="filter" role="group" aria-label="Filter menu">
+          <button class="on" data-cat="all">All</button>
+          <button data-cat="signature">Signature</button>
+          <button data-cat="seasonal">Seasonal</button>
+          <button data-cat="holiday">Holiday minis</button>
+        </div>
+
+        <div class="menu-grid">
+          <article class="card" data-cat="signature">
+            <span class="badge">Signature</span>
+            <img class="cake-photo" src="assets/cakes/guava/f000.webp" alt="Guava Goddess cheesecake" loading="lazy" width="800" height="800">
+            <h3>Guava Goddess</h3>
+            <p>Vanilla cheesecake under a glossy guava glaze with whipped cream.</p>
+            <div class="row"><span class="from">Whole · Minis</span><a class="btn small" href="order.html?flavor=Guava%20Goddess">Order</a></div>
+          </article>
+          <article class="card" data-cat="signature">
+            <span class="badge">Signature</span>
+            <img class="cake-photo" src="assets/cakes/banana/f000.webp" alt="Banana Cream cheesecake" loading="lazy" width="800" height="800">
+            <h3>Banana Cream</h3>
+            <p>Banana cheesecake, fresh slices, whipped cream and wafer crumble.</p>
+            <div class="row"><span class="from">Whole · Minis</span><a class="btn small" href="order.html?flavor=Banana%20Cream">Order</a></div>
+          </article>
+          <article class="card" data-cat="signature">
+            <span class="badge">Signature</span>
+            <img class="cake-photo" src="assets/cakes/mint/f000.webp" alt="Mint Chocolate Cookie cheesecake" loading="lazy" width="800" height="800">
+            <h3>Mint Chocolate Cookie</h3>
+            <p>Mint filling, chocolate cookie crust, ganache and a mint drizzle.</p>
+            <div class="row"><span class="from">Whole · Minis</span><a class="btn small" href="order.html?flavor=Mint%20Chocolate%20Cookie">Order</a></div>
+          </article>
+          <article class="card" data-cat="signature">
+            <span class="badge">PNW favorite</span>
+            <img class="cake-photo" src="assets/cakes/smore/f000.webp" alt="Campfire S’more cheesecake" loading="lazy" width="800" height="800">
+            <h3>Campfire S’more</h3>
+            <p>Chocolate, graham and a crown of toasted marshmallow.</p>
+            <div class="row"><span class="from">Whole · Minis</span><a class="btn small" href="order.html?flavor=Campfire%20S%27more">Order</a></div>
+          </article>
+          <article class="card" data-cat="seasonal">
+            <span class="badge">Seasonal</span>
+            <img class="cake-photo" src="assets/cakes/apple/f000.webp" alt="Apple Pie cheesecake" loading="lazy" width="800" height="800">
+            <h3>Apple Pie</h3>
+            <p>Cinnamon apples, caramel swirl and a buttery crumble edge.</p>
+            <div class="row"><span class="from">Whole · Minis</span><a class="btn small" href="order.html?flavor=Apple%20Pie">Order</a></div>
+          </article>
+          <article class="card" data-cat="seasonal holiday">
+            <span class="badge">Holiday</span>
+            <div class="cake-ill" style="--glaze:#f3dfae;--fill:#fff6e2;--crust:#c99255"></div>
+            <h3>Eggnog</h3>
+            <p>Spiced eggnog cheesecake with a dusting of nutmeg.</p>
+            <div class="row"><span class="from">Minis</span><a class="btn small" href="order.html?flavor=Eggnog">Order</a></div>
+          </article>
+          <article class="card" data-cat="seasonal holiday">
+            <span class="badge">Holiday</span>
+            <div class="cake-ill" style="--glaze:#6b3a2a;--fill:#f6dcd7;--crust:#2b211e"></div>
+            <h3>Peppermint Mocha</h3>
+            <p>Mocha cheesecake, chocolate drizzle and crushed candy cane.</p>
+            <div class="row"><span class="from">Minis</span><a class="btn small" href="order.html?flavor=Peppermint%20Mocha">Order</a></div>
+          </article>
+          <article class="card" data-cat="seasonal holiday">
+            <span class="badge">Holiday</span>
+            <div class="cake-ill" style="--glaze:#b3213f;--fill:#ffe9c9;--crust:#c99255"></div>
+            <h3>Cranberry Orange</h3>
+            <p>Bright orange cheesecake topped with cranberry compote.</p>
+            <div class="row"><span class="from">Minis</span><a class="btn small" href="order.html?flavor=Cranberry%20Orange">Order</a></div>
+          </article>
+          <article class="card" data-cat="signature" style="background:var(--plum);color:#fff">
+            <span class="badge">Custom</span>
+            <h3 style="margin-top:auto">Dream one up</h3>
+            <p style="color:rgba(255,255,255,.78);flex:0">Have a flavor or design in mind? Custom cheesecakes are welcome.</p>
+            <div class="row"><span class="from">By request</span><a class="btn small" href="order.html?flavor=Custom">Ask Monique</a></div>
+          </article>
+        </div>
+        <p class="note">Draft menu for the mockup. Flavor descriptions and whole-cake pricing to be confirmed with Monique. Made in a home kitchen that handles dairy, eggs, wheat, soy and nuts.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div><a class="brand" href="index.html">island girl <span>bakes</span></a><p style="margin-top:10px;max-width:34ch">Sweet treats with a tropical twist, baked to order in the Pacific Northwest. Est. 2026.</p></div>
+        <div><h4>Explore</h4><ul><li><a href="menu.html">Menu</a></li><li><a href="about.html">About Monique</a></li><li><a href="order.html">Order request</a></li></ul></div>
+        <div><h4>Say hi</h4><ul><li><a href="https://www.instagram.com/islandgirlbakes2026/" target="_blank" rel="noopener">Instagram @islandgirlbakes2026</a></li><li><a href="order.html#contact">Contact form</a></li></ul></div>
+      </div>
+      <div class="legal"><span>© <span data-year></span> Island Girl Bakes</span><span>Made in a home kitchen with aloha</span></div>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>

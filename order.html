@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order &amp; Contact — Island Girl Bakes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Kaushan+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="nav solid">
+    <a class="brand" href="index.html">island girl <span>bakes</span></a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="order.html#contact">Contact</a></li>
+      <li><a class="btn small" href="order.html" aria-current="page">Order</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">Order request</span>
+        <h1>Let’s bake <span class="script">something</span></h1>
+        <p>Send a request and Monique will confirm availability, pricing and pickup details. Please give at least 3 days’ notice.</p>
+      </div>
+    </div>
+
+    <section class="block" style="padding-top:30px">
+      <div class="wrap order-grid">
+        <div class="form-card">
+          <!-- MOCKUP: add data-endpoint="https://formspree.io/f/XXXX" (or similar) to send for real -->
+          <form data-form="order">
+            <h2>Order request</h2>
+            <p>This is a request, not a charge. Nothing is final until we confirm.</p>
+            <div class="fields">
+              <div class="field"><label for="o-name">Name</label><input id="o-name" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="o-email">Email</label><input id="o-email" name="email" type="email" autocomplete="email" required></div>
+              <div class="field"><label for="o-phone">Phone <span style="font-weight:400">(optional)</span></label><input id="o-phone" name="phone" type="tel" autocomplete="tel"></div>
+              <div class="field"><label for="o-date">Pickup date</label><input id="o-date" name="date" type="date" required></div>
+
+              <fieldset class="field full">
+                <legend>What would you like?</legend>
+                <div class="chips">
+                  <label><input type="radio" name="size" value="Whole cheesecake" checked><span>Whole cheesecake</span></label>
+                  <label><input type="radio" name="size" value="Dozen minis"><span>Dozen minis · $36</span></label>
+                  <label><input type="radio" name="size" value="Half dozen minis"><span>Half dozen minis · $18</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="field full">
+                <legend>Flavor(s) <span style="font-weight:400">— up to 3 for a dozen minis</span></legend>
+                <div class="chips">
+                  <label><input type="checkbox" name="flavors" value="Guava Goddess"><span>Guava Goddess</span></label>
+                  <label><input type="checkbox" name="flavors" value="Banana Cream"><span>Banana Cream</span></label>
+                  <label><input type="checkbox" name="flavors" value="Mint Chocolate Cookie"><span>Mint Chocolate Cookie</span></label>
+                  <label><input type="checkbox" name="flavors" value="Campfire S'more"><span>Campfire S’more</span></label>
+                  <label><input type="checkbox" name="flavors" value="Apple Pie"><span>Apple Pie</span></label>
+                  <label><input type="checkbox" name="flavors" value="Eggnog"><span>Eggnog</span></label>
+                  <label><input type="checkbox" name="flavors" value="Peppermint Mocha"><span>Peppermint Mocha</span></label>
+                  <label><input type="checkbox" name="flavors" value="Cranberry Orange"><span>Cranberry Orange</span></label>
+                  <label><input type="checkbox" name="flavors" value="Custom"><span>Something custom</span></label>
+                </div>
+              </fieldset>
+
+              <div class="field"><label for="o-qty">Quantity</label><input id="o-qty" name="quantity" type="number" min="1" max="20" value="1" required></div>
+              <div class="field"><label for="o-occ">Occasion</label>
+                <select id="o-occ" name="occasion">
+                  <option>Just because</option><option>Birthday</option><option>Graduation</option><option>Anniversary</option><option>Holiday</option><option>Other</option>
+                </select>
+              </div>
+              <div class="field full"><label for="o-notes">Custom requests, design ideas or allergies</label><textarea id="o-notes" name="notes" placeholder="Writing on the cake, colors, flavor ideas, allergy notes…"></textarea></div>
+            </div>
+            <div class="form-foot">
+              <button class="btn" type="submit">Send order request</button>
+              <small>We’ll reply within 1–2 days to confirm.</small>
+            </div>
+          </form>
+          <div class="success" role="status">
+            <div style="font-size:3rem">🌺</div>
+            <h3>Mahalo<span data-who></span>!</h3>
+            <p>Your request is in. Monique will be in touch to confirm the details and send a secure payment link.</p>
+            <p style="margin-top:14px;font-size:.85rem">(Mockup: nothing was actually sent.)</p>
+          </div>
+        </div>
+
+        <aside class="side">
+          <div class="form-card">
+            <h2 style="font-size:1.4rem;margin-bottom:16px">Good to know</h2>
+            <ul class="info-list">
+              <li><b>Lead time</b>3+ days for most orders, more for custom designs.</li>
+              <li><b>Pickup</b>Local pickup in the Pacific Northwest. [City to confirm]</li>
+              <li><b>Instagram</b><a href="https://www.instagram.com/islandgirlbakes2026/" target="_blank" rel="noopener">@islandgirlbakes2026</a></li>
+              <li><b>Email</b>[email to add]</li>
+            </ul>
+          </div>
+          <div class="form-card pay">
+            <h2 style="font-size:1.4rem;margin-bottom:8px">Payment</h2>
+            <p>Online card payment is coming soon. For now, you’ll pay once your order is confirmed.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block" id="contact" style="padding-top:0">
+      <div class="wrap" style="max-width:760px">
+        <div class="form-card">
+          <form data-form="contact">
+            <h2>Just have a question?</h2>
+            <p>Catering, collabs, or “do you make…?” Ask away.</p>
+            <div class="fields">
+              <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+              <div class="field full"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
+            </div>
+            <div class="form-foot"><button class="btn" type="submit">Send message</button><small>Or DM <a href="https://www.instagram.com/islandgirlbakes2026/" target="_blank" rel="noopener">@islandgirlbakes2026</a> on Instagram.</small></div>
+          </form>
+          <div class="success" role="status">
+            <div style="font-size:3rem">💌</div>
+            <h3>Message received<span data-who></span>!</h3>
+            <p>Thanks for reaching out. We’ll get back to you soon.</p>
+            <p style="margin-top:14px;font-size:.85rem">(Mockup: nothing was actually sent.)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div><a class="brand" href="index.html">island girl <span>bakes</span></a><p style="margin-top:10px;max-width:34ch">Sweet treats with a tropical twist, baked to order in the Pacific Northwest. Est. 2026.</p></div>
+        <div><h4>Explore</h4><ul><li><a href="menu.html">Menu</a></li><li><a href="about.html">About Monique</a></li><li><a href="order.html">Order request</a></li></ul></div>
+        <div><h4>Say hi</h4><ul><li><a href="https://www.instagram.com/islandgirlbakes2026/" target="_blank" rel="noopener">Instagram @islandgirlbakes2026</a></li><li><a href="order.html#contact">Contact form</a></li></ul></div>
+      </div>
+      <div class="legal"><span>© <span data-year></span> Island Girl Bakes</span><span>Made in a home kitchen with aloha</span></div>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+  <script>
+    // ?size=minis preselects the dozen
+    if (new URLSearchParams(location.search).get("size") === "minis") document.querySelector('input[name="size"][value="Dozen minis"]').checked = true;
+  </script>
+</body>
+</html>
