@@ -13,12 +13,12 @@
 <body>
   <header class="nav">
     <a class="brand" href="index.html">island girl <span>bakes</span></a>
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <ul class="nav-links">
+    <button class="nav-toggle" aria-label="Menu" aria-controls="nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links">
       <li><a href="menu.html">Menu</a></li>
-      <li><a href="about.html">About</a></li>
+      <li><a href="order.html">Order</a></li>
       <li><a href="order.html#contact">Contact</a></li>
-      <li><a class="btn small" href="order.html">Order</a></li>
+      <li><a href="about.html">About</a></li>
     </ul>
   </header>
 
@@ -26,8 +26,8 @@
     <!-- Scroll stage: the cake stays pinned, rotates, and morphs flavor as you scroll -->
     <div class="stage-track" id="flavors">
       <div class="stage">
-        <img class="plant tr" src="assets/hero/plants-tr.webp" alt="" aria-hidden="true">
-        <img class="plant bl" src="assets/hero/plants-bl.webp" alt="" aria-hidden="true">
+        <img class="plant tr" src="assets/hero/lush-tr.webp" alt="" aria-hidden="true">
+        <img class="plant bl" src="assets/hero/lush-bl.webp" alt="" aria-hidden="true">
 
         <div class="panels">
           <div class="panel">
@@ -87,7 +87,8 @@
       </div>
     </div>
 
-    <section class="block">
+    <section class="block grove">
+      <img class="sprig top" src="assets/hero/sprig-monstera.webp" alt="" aria-hidden="true" loading="lazy">
       <div class="wrap">
         <div class="section-head reveal">
           <span class="eyebrow">How ordering works</span>
@@ -101,7 +102,8 @@
       </div>
     </section>
 
-    <section class="block" style="padding-top:0">
+    <section class="block grove" style="padding-top:0">
+      <img class="sprig r top gap" src="assets/hero/sprig-palm.webp" alt="" aria-hidden="true" loading="lazy">
       <div class="wrap">
         <div class="band reveal">
           <div>
@@ -118,7 +120,9 @@
       </div>
     </section>
 
-    <section class="block" style="padding-top:0">
+    <section class="block grove" style="padding-top:0">
+      <img class="sprig top gap" src="assets/hero/sprig-plumeria.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="sprig r bot" src="assets/hero/sprig-monstera.webp" alt="" aria-hidden="true" loading="lazy">
       <div class="wrap reveal">
         <div class="section-head"><span class="eyebrow">Made for your moments</span><h2>Any reason is a good reason</h2></div>
         <div class="occasions"><span>Birthdays</span><span>Graduations</span><span>Anniversaries</span><span>Holidays</span><span>Custom flavors &amp; designs</span></div>

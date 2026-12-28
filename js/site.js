@@ -6,8 +6,57 @@
   if (toggle) toggle.addEventListener("click", () => {
     const open = links.classList.toggle("open"); toggle.setAttribute("aria-expanded", open);
   });
+  /* Desktop: a single pill rests on the current page's link (Order on the home page, as the
+     call to action). It starts where it was on the previous page and slides over, and follows the pointer. */
+  if (links) {
+    const items = [...links.querySelectorAll('a')];
+    const pill = document.createElement('li');
+    pill.className = 'nav-pill snap'; pill.setAttribute('aria-hidden', 'true');
+    links.prepend(pill);
+    const home = () => {
+      const page = location.pathname.split('/').pop() || 'index.html';
+      const i = items.findIndex((a) => {
+        const u = new URL(a.href);
+        return (u.pathname.split('/').pop() || 'index.html') === page && u.hash === (location.hash === '#contact' ? '#contact' : '');
+      });
+      return i < 0 ? items.findIndex((a) => a.getAttribute('href') === 'order.html') : i;
+    };
+    const place = (i) => {
+      const a = items[i]; if (!a) return;
+      pill.style.width = a.offsetWidth + 'px';
+      pill.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+      items.forEach((x, k) => x.classList.toggle('on', k === i));
+    };
+    let from = null; try { from = sessionStorage.getItem('navPill'); } catch (e) {}
+    place(from === null ? home() : +from);
+    const settle = () => { pill.classList.remove('snap'); place(home()); try { sessionStorage.setItem('navPill', home()); } catch (e) {} };
+    requestAnimationFrame(() => requestAnimationFrame(settle));
+    items.forEach((a, i) => { a.addEventListener('mouseenter', () => place(i)); a.addEventListener('focus', () => place(i)); a.addEventListener('blur', () => place(home())); });
+    links.addEventListener('mouseleave', () => place(home()));
+    addEventListener('hashchange', settle);
+    addEventListener('resize', () => place(home()));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place(home()));
+    links.addEventListener('click', (e) => { if (e.target.closest('a')) { links.classList.remove('open'); toggle && toggle.setAttribute('aria-expanded', false); } });
+  }
   const onScroll = () => nav && nav.classList.toggle("scrolled", scrollY > 20);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // Scroll-grown plants: full size when centred in the viewport, small toward its top and bottom edges.
+  const sprigs = [...document.querySelectorAll('.sprig')];
+  if (sprigs.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let queued = false;
+    const grow = () => {
+      queued = false;
+      sprigs.forEach((el) => {
+        const r = el.parentElement.getBoundingClientRect(), top = r.top + el.offsetTop + el.offsetHeight / 2;
+        const d = Math.abs(top - innerHeight / 2) / (innerHeight * 0.62);
+        const t = Math.max(0, Math.min(1, 1.25 - d * 1.25));
+        el.style.setProperty('--g', (t * t * (3 - 2 * t)).toFixed(3));
+      });
+    };
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(grow); } };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask); grow();
+  }
 
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { threshold: 0.15 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
