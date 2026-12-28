@@ -49,11 +49,11 @@
       el.style.transform = `translateY(${((p - i) * -46).toFixed(1)}px)`;
       el.classList.toggle("active", w > 0.5);
     });
-    // Flavor k belongs to panel k + 1: its object rises, grows and tumbles into place, then leaves the same way.
+    // Flavor k belongs to panel k + 1: its ingredient fades in as a large, soft backdrop and drifts with the scroll.
     props.forEach((el, k) => {
-      const d = p - (k + 1), w = 1 - smooth(0.12, 0.55, Math.abs(d));
-      el.style.opacity = w.toFixed(3);
-      el.style.transform = `translate(${(d * -70).toFixed(1)}px, ${((1 - w) * 46).toFixed(1)}px) rotate(${(d * -55).toFixed(1)}deg) scale(${(0.55 + 0.45 * w).toFixed(3)})`;
+      const d = p - (k + 1), w = 1 - smooth(0.1, 0.6, Math.abs(d));
+      el.style.opacity = (w * 0.2).toFixed(3);
+      el.style.transform = `translate(-50%, -50%) translateY(${(d * -60).toFixed(1)}px) rotate(${(d * -10).toFixed(1)}deg) scale(${(0.9 + 0.1 * w).toFixed(3)})`;
     });
     track.style.setProperty("--tint", tintAt(p));
     if (hint) hint.style.opacity = p < 0.15 ? 1 : 0;
@@ -63,7 +63,8 @@
   const canvas = document.createElement("canvas");
   wrap.prepend(canvas);
   const ctx = canvas.getContext("2d");
-  const src = (f, n) => `assets/cakes/${f.key}/f${String(n).padStart(3, "0")}.webp`;
+  // Frame 0 (the pose at every stop) is a full-resolution still; the spin frames come from video.
+  const src = (f, n) => n === 0 ? `assets/cakes/${f.key}/hero.webp` : `assets/cakes/${f.key}/f${String(n).padStart(3, "0")}.webp`;
   let dirty = true;
 
   function load(f, n) {
