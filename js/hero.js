@@ -66,6 +66,9 @@
   // Frame 0 (the pose at every stop) is a full-resolution still; the spin frames come from video.
   const src = (f, n) => n === 0 ? `assets/cakes/${f.key}/hero.webp` : `assets/cakes/${f.key}/f${String(n).padStart(3, "0")}.webp`;
   let dirty = true;
+  // Soft silhouette of each cake + stand: everything outside it is cut away so the hero backdrop shows through.
+  const mcan = document.createElement("canvas"), mctx = mcan.getContext("2d");
+  FLAVORS.forEach((f) => { const m = new Image(); m.onload = () => { m.ready = true; dirty = true; }; m.src = `assets/cakes/${f.key}/mask.webp`; f.mask = m; });
 
   function load(f, n) {
     if (f.imgs[n]) return;
@@ -130,6 +133,13 @@
       ctx.globalAlpha = 1;
       // Multiply the page tint into the photo so its white backdrop becomes the page colour.
       ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = tint; ctx.fillRect(0, 0, w, w);
+      // Keep only the cake: blend the two flavors' silhouettes, then cut the canvas to them.
+      if (a.mask.ready && b.mask.ready) {
+        if (mcan.width !== w) mcan.width = mcan.height = w;
+        mctx.globalCompositeOperation = "copy"; mctx.globalAlpha = 1 - t; mctx.drawImage(a.mask, 0, 0, w, w);
+        mctx.globalCompositeOperation = "lighter"; mctx.globalAlpha = t; mctx.drawImage(b.mask, 0, 0, w, w);
+        ctx.globalCompositeOperation = "destination-in"; ctx.drawImage(mcan, 0, 0);
+      }
       ctx.globalCompositeOperation = "source-over";
     }
     updateDom(shown);
