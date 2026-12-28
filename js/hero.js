@@ -37,6 +37,11 @@
     return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
   }
 
+  function tintAt(p) {
+    const i = Math.min(Math.floor(p), TINTS.length - 2);
+    return hexLerp(TINTS[i], TINTS[i + 1], smooth(0.2, 0.8, p - i));
+  }
+
   function updateDom(p) {
     panels.forEach((el, i) => {
       const w = 1 - smooth(0.18, 0.5, Math.abs(p - i));
@@ -50,8 +55,7 @@
       el.style.opacity = w.toFixed(3);
       el.style.transform = `translate(${(d * -70).toFixed(1)}px, ${((1 - w) * 46).toFixed(1)}px) rotate(${(d * -55).toFixed(1)}deg) scale(${(0.55 + 0.45 * w).toFixed(3)})`;
     });
-    const i = Math.min(Math.floor(p), TINTS.length - 2);
-    track.style.setProperty("--tint", hexLerp(TINTS[i], TINTS[i + 1], smooth(0.2, 0.8, p - i)));
+    track.style.setProperty("--tint", tintAt(p));
     if (hint) hint.style.opacity = p < 0.15 ? 1 : 0;
   }
 
@@ -113,7 +117,8 @@
     const a = FLAVORS[i], b = FLAVORS[i + 1];
     const fa = Math.round(turn * a.frames) % a.frames, fb = Math.round(turn * b.frames) % b.frames;
 
-    const key = `${i}|${fa}|${fb}|${t.toFixed(3)}`;
+    const tint = tintAt(shown);
+    const key = `${i}|${fa}|${fb}|${t.toFixed(3)}|${tint}`;
     if (key !== lastKey || dirty) {
       lastKey = key; dirty = false;
       const w = canvas.width;
@@ -122,6 +127,9 @@
       if (ia && t < 1) { ctx.globalAlpha = 1; ctx.drawImage(ia, 0, 0, w, w); }
       if (ib && t > 0) { ctx.globalAlpha = ia && t < 1 ? t : 1; ctx.drawImage(ib, 0, 0, w, w); }
       ctx.globalAlpha = 1;
+      // Multiply the page tint into the photo so its white backdrop becomes the page colour.
+      ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = tint; ctx.fillRect(0, 0, w, w);
+      ctx.globalCompositeOperation = "source-over";
     }
     updateDom(shown);
     requestAnimationFrame(frame);
