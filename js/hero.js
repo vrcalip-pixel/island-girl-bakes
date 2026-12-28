@@ -8,7 +8,7 @@
   if (!track || !wrap) return;
 
   const panels = [...document.querySelectorAll(".panel")];
-  const dots = [...document.querySelectorAll(".dots button")];
+  const props = [...document.querySelectorAll(".prop")];
   const hint = document.querySelector(".scroll-hint");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -27,11 +27,6 @@
     const r = track.getBoundingClientRect();
     progress = clamp(-r.top / (r.height - innerHeight), 0, 1) * (panels.length - 1);
   }
-  function goTo(i) {
-    const max = track.offsetHeight - innerHeight;
-    scrollTo({ top: track.offsetTop + (i / (panels.length - 1)) * max, behavior: reduceMotion ? "auto" : "smooth" });
-  }
-  dots.forEach((d, i) => d.addEventListener("click", () => goTo(i)));
   addEventListener("scroll", readScroll, { passive: true });
   addEventListener("resize", readScroll);
   readScroll();
@@ -49,8 +44,12 @@
       el.style.transform = `translateY(${((p - i) * -46).toFixed(1)}px)`;
       el.classList.toggle("active", w > 0.5);
     });
-    const near = Math.round(p);
-    dots.forEach((d, i) => d.classList.toggle("on", i === near));
+    // Flavor k belongs to panel k + 1: its object rises, grows and tumbles into place, then leaves the same way.
+    props.forEach((el, k) => {
+      const d = p - (k + 1), w = 1 - smooth(0.12, 0.55, Math.abs(d));
+      el.style.opacity = w.toFixed(3);
+      el.style.transform = `translate(${(d * -70).toFixed(1)}px, ${((1 - w) * 46).toFixed(1)}px) rotate(${(d * -55).toFixed(1)}deg) scale(${(0.55 + 0.45 * w).toFixed(3)})`;
+    });
     const i = Math.min(Math.floor(p), TINTS.length - 2);
     track.style.setProperty("--tint", hexLerp(TINTS[i], TINTS[i + 1], smooth(0.2, 0.8, p - i)));
     if (hint) hint.style.opacity = p < 0.15 ? 1 : 0;
@@ -94,6 +93,7 @@
     if (!s) return;
     const px = Math.round(s * Math.min(devicePixelRatio || 1, 2));
     canvas.style.width = canvas.style.height = s + 'px';
+    wrap.style.setProperty('--s', s + 'px');
     if (canvas.width !== px) { canvas.width = canvas.height = px; dirty = true; }
   }
   new ResizeObserver(resize).observe(wrap); resize();
